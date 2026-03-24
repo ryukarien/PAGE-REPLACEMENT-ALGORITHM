@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Page Replacement Simulator</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <header class="header">
+            <div class="header-content">
+                <h1>Page Replacement Simulator</h1>
+                <p class="subtitle">Operating System Memory Management Visualization</p>
+            </div>
+        </header>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Control Panel -->
+            <section class="control-panel">
+                <div class="control-group">
+                    <label for="algorithm">Select Algorithm:</label>
+                    <select id="algorithm" class="control-input">
+                        <option value="">-- Choose an algorithm --</option>
+                        <option value="FIFO">FIFO (First In First Out)</option>
+                        <option value="LRU">LRU (Least Recently Used)</option>
+                        <option value="MRU">MRU (Most Recently Used)</option>
+                        <option value="OPTIMAL">OPTIMAL (Belady's Algorithm)</option>
+                        <option value="SECOND_CHANCE">Second Chance</option>
+                    </select>
+                </div>
+
+                <div class="control-group">
+                    <label for="pageReferences">Page Reference String:</label>
+                    <input 
+                        type="text" 
+                        id="pageReferences" 
+                        class="control-input" 
+                        placeholder="e.g., 7 0 1 2 0 3 0 4"
+                        value="7 0 1 2 0 3 0 4"
+                    >
+                    <small>Enter space-separated page numbers</small>
+                </div>
+
+                <div class="control-group">
+                    <label for="numFrames">Number of Frames:</label>
+                    <input 
+                        type="number" 
+                        id="numFrames" 
+                        class="control-input" 
+                        min="1" 
+                        max="10"
+                        value="3"
+                    >
+                </div>
+
+                <button id="simulateBtn" class="btn-primary">Run Simulation</button>
+                <button id="resetBtn" class="btn-secondary">Reset</button>
+            </section>
+
+            <!-- Error Message -->
+            <div id="errorMessage" class="error-message hidden"></div>
+
+            <!-- Results Section -->
+            <section id="resultsSection" class="results-section hidden">
+                <!-- Metrics Summary -->
+                <div class="metrics-panel">
+                    <h2>Simulation Results</h2>
+                    <div class="metrics-grid">
+                        <div class="metric-card">
+                            <div class="metric-label">Total Page Faults</div>
+                            <div class="metric-value" id="metricFaults">0</div>
+                        </div>
+                        <div class="metric-card">
+                            <div class="metric-label">Total Page Hits</div>
+                            <div class="metric-value" id="metricHits">0</div>
+                        </div>
+                        <div class="metric-card">
+                            <div class="metric-label">Total Accesses</div>
+                            <div class="metric-value" id="metricAccesses">0</div>
+                        </div>
+                        <div class="metric-card">
+                            <div class="metric-label">Failure Rate</div>
+                            <div class="metric-value" id="metricFailure">0%</div>
+                        </div>
+                        <div class="metric-card">
+                            <div class="metric-label">Success Rate</div>
+                            <div class="metric-value" id="metricSuccess">0%</div>
+                        </div>
+                        <div class="metric-card">
+                            <div class="metric-label">Algorithm</div>
+                            <div class="metric-value" id="metricAlgorithm">-</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Step-by-Step Table -->
+                <div class="table-panel">
+                    <h2>Step-by-Step Frame Allocation</h2>
+                    <div class="table-container">
+                        <table class="simulation-table">
+                            <thead>
+                                <tr>
+                                    <th>Step</th>
+                                    <th>Page</th>
+                                    <th>Status</th>
+                                    <th>Frame Contents</th>
+                                    <th>Cumulative Faults</th>
+                                    <th>Cumulative Hits</th>
+                                </tr>
+                            </thead>
+                            <tbody id="simulationTableBody">
+                                <!-- Populated by JavaScript -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <!-- Export Section -->
+                <div class="export-section">
+                    <button id="exportBtn" class="btn-secondary">Export Results (JSON)</button>
+                </div>
+            </section>
+        </main>
+
+        <!-- Footer -->
+        <footer class="footer">
+            <p>&copy; 2026 Page Replacement Simulator | Operating Systems Project</p>
+        </footer>
+    </div>
+
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>
